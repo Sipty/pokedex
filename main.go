@@ -35,6 +35,33 @@ type Config struct {
 	mapPrev string
 }
 
+var commands map[string]cliCommand
+
+func init() {
+	commands = map[string]cliCommand {
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:				 "help",
+			description: "Displays a help message",
+			callback: 	 commandHelp,
+		},
+		"map": {
+			name:				 "map",
+			description: "Displays a map of regions",
+			callback: 	 commandNap,
+		},
+		"mapb": {
+			name:				 "mapb",
+			description: "Displays the prev map of regions",
+			callback: 	 commandNapb,
+		},
+	}
+}
+
 func cleanInput(text string) string  {
 	lowered := strings.ToLower(text)
 	words := strings.Fields(lowered)
@@ -49,7 +76,10 @@ func commandExit(conf *Config) error {
 
 func commandHelp(conf *Config) error {
 	fmt.Println("Welcome to the Pokedex!")
-	fmt.Println("Usage:\n\nhelp: Displays a helpful message\nexit: Exit the Pokedex")
+
+	for k, v := range commands {
+		fmt.Printf("%s:\n	%s\n", k, v.description)
+	}
 	return nil 
 }
 
@@ -121,28 +151,7 @@ func getRequest(addr string) locationArea {
 func main() {
 	// An artificial input source.
 	scanner := bufio.NewScanner(os.Stdin)
-	commands := 	map[string]cliCommand{
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokedex",
-			callback:    commandExit,
-		},
-		"help": {
-			name:				 "help",
-			description: "Displays a help message",
-			callback: 	 commandHelp,
-		},
-		"map": {
-			name:				 "map",
-			description: "Displays a map of regions",
-			callback: 	 commandNap,
-		},
-		"mapb": {
-			name:				 "mapb",
-			description: "Displays the prev map of regions",
-			callback: 	 commandNapb,
-		},	
-	}
+	
 
 	config := Config{}
 
